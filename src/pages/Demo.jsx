@@ -96,7 +96,7 @@ export default function Demo() {
               marginBottom: "8px",
             }}
           >
-            Մարմնի ճանաչումմ
+            Մարմնի ճանաչում
           </h1>
           <p style={{ color: "#6b7280", fontSize: "1rem" }}>
             Կանգնեք 1.5–2 մետր հեռավորության վրա, որպեսզի համակարգը
@@ -107,7 +107,7 @@ export default function Demo() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 360px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
             gap: "24px",
             alignItems: "start",
           }}
