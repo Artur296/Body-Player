@@ -98,13 +98,19 @@ export function usePoseDetection({ videoRef, enabled = true }) {
       setStatus(POSE_STATUS.READY);
       startDetectionLoop();
     } catch (err) {
-      console.warn(
-        "MediaPipe failed to load, running without pose detection:",
-        err,
-      );
+      console.error("MediaPipe pose model failed to initialize:", err);
       if (mountedRef.current) {
-        setStatus(POSE_STATUS.READY);
+        const message =
+          err?.message ||
+          "Не удалось загрузить модель распознавания. Проверьте подключение к интернету и попробуйте снова.";
+        setCameraError(`Ошибка загрузки модели: ${message}`);
+        setStatus(POSE_STATUS.ERROR);
         setLandmarks(null);
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach((track) => track.stop());
+          streamRef.current = null;
+        }
+        if (videoRef.current) videoRef.current.srcObject = null;
       }
     }
   }, [enabled, videoRef]);
