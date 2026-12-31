@@ -6,7 +6,7 @@ import Statistics from "./pages/Statistics";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Body-Player">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/demo" element={<Demo />} />
